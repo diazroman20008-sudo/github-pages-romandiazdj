@@ -167,3 +167,60 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. ACÁ VAN LOS NOMBRES DE TUS FOTOS REALES (asegurate de que existan en tu carpeta img)
+  const imagenes = [
+  ', img/IMG_0055.jpg',
+    'img/IMG_0062.jpg',
+    'img/IMG_0095.jpg',
+    'img/IMG_2143.jpg',
+  ];
+    
+
+  // 2. Cargar fotos en el carrusel (se duplican para que el giro sea infinito)
+  const track = document.getElementById('carrusel-track');
+  if (track) {
+    const htmlFotos = imagenes.map(img => `<div class="carrusel__item"><img src="${img}" alt="Roman DJ Live" loading="lazy"></div>`).join('');
+    track.innerHTML = htmlFotos + htmlFotos; 
+  }
+
+  // 3. Cargar fotos en la galería modal
+  const modalGrid = document.getElementById('modal-grid');
+  if (modalGrid) {
+    modalGrid.innerHTML = imagenes.map(img => `<img src="${img}" alt="Roman DJ Live" loading="lazy">`).join('');
+  }
+
+  // 4. Botones para abrir y cerrar la galería
+  const btnAbrir = document.getElementById('btn-abrir-galeria');
+  const modal = document.getElementById('modal-galeria');
+  const btnCerrar = document.getElementById('modal-close');
+
+  if (btnAbrir && modal && btnCerrar) {
+    btnAbrir.addEventListener('click', () => modal.hidden = false);
+    btnCerrar.addEventListener('click', () => modal.hidden = true);
+  }
+
+  // 5. Menú hamburguesa para celular
+  const burgerBtn = document.getElementById('burger-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  
+  if (burgerBtn && mobileNav) {
+    burgerBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+      burgerBtn.classList.toggle('open');
+    });
+    
+    // Cerrar el menú al tocar un link
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        burgerBtn.classList.remove('open');
+      });
+    });
+  }
+
+  // 6. Poner el año actual en el footer automáticamente
+  const footerYear = document.getElementById('footer-year');
+  if (footerYear) footerYear.textContent = new Date().getFullYear();
+});
